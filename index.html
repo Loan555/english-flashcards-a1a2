@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flashcard từ vựng tiếng Anh A1–A2</title>
-<meta name="claude:search" content="Flashcard lật thẻ để học từ vựng tiếng Anh trình độ A1–A2 theo 16 chủ đề: gia đình, quần áo, miêu tả người, cảm xúc, nhà ở, phòng khách, nhà bếp, phòng ngủ, thể thao, phim ảnh, mua sắm, âm nhạc, học tập và làm việc, nghề nghiệp, du lịch và điểm đến. Người học chọn bài, lật thẻ để xem phiên âm, nghĩa tiếng Việt và câu ví dụ, đánh dấu từ đã thuộc, xáo trộn hoặc đảo chiều Anh–Việt. Giao diện sáng, gọn, một thẻ lớn ở giữa. Còn gọi là thẻ ghi nhớ hoặc app học từ vựng.">
+<meta name="claude:search" content="Học từ vựng tiếng Anh trình độ A1–A2 theo 16 chủ đề như gia đình, quần áo, nhà ở, thể thao, mua sắm, du lịch. Người học lật thẻ để xem phiên âm, nghĩa tiếng Việt và câu ví dụ, đánh dấu từ đã thuộc, chơi trò nghe và phân biệt âm gần giống nhau, và luyện viết từ chính tả, sắp xếp câu, dịch câu đến viết đoạn ngắn. Giao diện sáng hoặc tối, gọn, dùng được trên điện thoại. Còn gọi là flashcard, thẻ ghi nhớ hoặc app học từ vựng.">
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--ink:#1f2328;--mute:#6b7280;--line:#e4e2db;--accent:#2f6fed;--accent-soft:#e8f0ff;--ok:#1a8f5a;--ok-soft:#e3f5ec;--no:#c2410c;--no-soft:#fdeee3}
 @media(prefers-color-scheme:dark){:root{--bg:#16181c;--card:#20242a;--ink:#eceff3;--mute:#9aa3af;--line:#333a43;--accent:#6c9bff;--accent-soft:#25324d;--ok:#4cc38a;--ok-soft:#1e3a2e;--no:#f59e68;--no-soft:#3d2a1f}}
@@ -46,13 +46,84 @@ h1{font-size:1.25rem;margin:0 0 4px}
 .done{text-align:center;padding:50px 20px;background:var(--card);border:1px solid var(--line);border-radius:16px}
 .done h2{margin:0 0 8px}
 #loadError{background:var(--no-soft);color:var(--no);border:1px solid var(--no);border-radius:10px;padding:10px 14px;font-size:.9rem}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+[hidden]{display:none!important}
+.g-top{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
+.g-play{display:flex;flex-direction:column;align-items:center;gap:4px;margin:18px auto;width:130px;padding:18px;font-size:2.4rem;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:20px;cursor:pointer;font-family:inherit}
+.g-play span{font-size:.88rem}
+.g-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g-opt{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:24px 8px;font-size:1.6rem;font-weight:650;cursor:pointer;font-family:inherit}
+.g-opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.g-opt.wrong{background:var(--no-soft);border-color:var(--no);color:var(--no)}
+.g-result{text-align:center;font-weight:650;margin:14px 0}
+.g-result.yes{color:var(--ok)}.g-result.nope{color:var(--no)}
+.g-pair{display:grid;gap:8px;margin:10px 0}
+.g-word{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:.95rem;text-align:left;cursor:pointer;font-family:inherit}
+.g-word .ipa{margin:0 6px;font-size:.95rem}
+.g-select{display:block;width:100%;margin:6px 0 14px;padding:10px 12px;font-size:1rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit}
+.g-next{width:100%;margin-top:6px}
+.g-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.g-warn{background:var(--no-soft);color:var(--no);border:1px solid var(--no);border-radius:10px;padding:10px 14px;font-size:.9rem}
+.w-q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;text-align:center;scroll-margin-top:8px}
+.w-vi{font-size:1.3rem;font-weight:650;margin:0 0 8px}
+.w-mask{font-family:ui-monospace,Consolas,monospace;font-size:1.1rem;color:var(--accent);margin:0 0 8px;overflow-wrap:anywhere}
+.w-tools,.w-ways{margin-top:6px}
+.w-input{font-size:1.2rem;margin-bottom:6px}
+.w-text{font-size:1rem;line-height:1.5;resize:vertical}
+.w-notice{color:var(--no);font-size:.9rem;margin:4px 0}
+.w-line{margin:6px 0}.w-en{font-size:1.1rem;font-weight:600}
+.w-line mark{background:var(--no-soft);color:var(--no);border-radius:4px;padding:0 2px;text-decoration:underline}
+.w-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;text-align:left}
+.w-card ul{margin:4px 0;padding-left:20px}.w-card .ipa{margin:0 6px;font-size:.95rem}.w-card summary{cursor:pointer}
+.w-known{display:flex;justify-content:space-between;align-items:center;gap:10px}.w-known .tool{flex:none}.compact .w-known{order:6}
+.w-check{display:block;padding:5px 0}
+.w-slot,.w-bank{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border-radius:12px;margin:10px 0}
+.w-slot{border:1px dashed var(--accent);align-items:center}
+.w-tile{font-size:1.05rem;padding:9px 14px}
+.w-end{display:grid;gap:10px;margin-top:10px}.w-end.two{grid-template-columns:1fr 1fr}
+#voiceNote{margin-bottom:10px}#voiceLink{user-select:all;overflow-wrap:anywhere}
+.compact #voiceNote{padding:6px 10px;margin-bottom:6px;font-size:.8rem}.compact #voiceCopy,.compact #voiceLink{display:none}
+.w-exit{display:none}.w-bar{display:flex;gap:8px}
+.compact h1,.compact .tabs,.compact #writeLevels,.compact [for=writeSet],.compact #writeSet{display:none}
+.compact .wrap{padding-top:6px}
+.compact #writeStage{display:flex;flex-direction:column}
+.compact #wResult{display:contents}
+.compact .w-exit{display:inline-block}
+.compact .w-q{margin:0 0 6px;padding:8px 10px;order:1}
+.compact .w-vi{font-size:1.1rem;line-height:1.3;margin-bottom:4px}
+.compact .w-mask{font-size:.95rem;margin-bottom:4px}
+.compact .w-tools{margin-top:2px}
+.compact .w-row{order:2;display:flex;gap:8px;align-items:stretch}
+.compact .w-row .w-input{flex:1;min-width:0;margin:0}
+.compact .w-row .btn{width:auto;margin:0;padding:8px 14px}
+.compact .w-notice{order:3}
+.compact .g-result{order:3;margin:4px 0}
+.compact .w-line{order:4;margin:2px 0}
+.compact .w-end{order:6;margin-top:6px}
+.compact .w-end:last-child{order:5}
+.compact .w-card,.compact #writeStage>.stat,.compact #wResult>.stat{order:7}
+.compact .g-top{order:8;margin:8px 0}
+.compact .w-text{order:2;height:120px;margin:0}
+.compact .w-text~.g-top{order:3}
+.compact #wSampleBox{order:9}
+button:disabled{opacity:.55;cursor:default}
+.g-opt:disabled,.w-tile:disabled{opacity:1}
 .keys{color:var(--mute);font-size:.78rem;text-align:center;margin-top:16px}
-@media(max-width:520px){.big{font-size:1.7rem}.mean{font-size:1.4rem}.card{height:300px}.chips{flex-wrap:nowrap;overflow-x:auto;position:relative;padding-bottom:4px}.chip{flex:none}}
+@media(max-width:520px){.big{font-size:1.7rem}.mean{font-size:1.4rem}.card{height:300px}.chips{flex-wrap:nowrap;overflow-x:auto;position:relative;padding-bottom:4px}.chip{flex:none}#writeLevels{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Flashcard từ vựng A1–A2</h1>
+  <div class="tabs" role="group" aria-label="Chọn chế độ">
+    <button class="tool" id="tabCards" aria-pressed="true">📇 Thẻ từ</button>
+    <button class="tool" id="tabGame" aria-pressed="false">🎧 Nghe âm</button>
+    <button class="tool" id="tabWrite" aria-pressed="false">✍️ Luyện viết</button>
+  </div>
+
+  <div class="g-warn" id="voiceNote" role="alert" hidden>Trình duyệt này không có giọng đọc. Hãy mở trang bằng Chrome để nghe. <button class="tool" id="voiceCopy">📋 Chép link trang</button> <span id="voiceLink" hidden></span></div>
+
+  <div id="cardsView">
   <p class="sub">Chạm vào thẻ để lật. Đánh dấu từ đã thuộc để ôn tiếp những từ còn lại.</p>
 
   <p id="loadError" role="alert" hidden></p>
@@ -74,8 +145,24 @@ h1{font-size:1.25rem;margin:0 0 4px}
   <div id="stage"></div>
 
   <div class="keys">Phím tắt: ← → chuyển thẻ · Space lật · ↑ đã thuộc · ↓ chưa thuộc · S nghe từ · E nghe câu ví dụ</div>
+  </div>
+
+  <div id="gameView" hidden>
+    <label class="stat" for="soundSet">Chọn cặp âm</label>
+    <select class="g-select" id="soundSet"></select>
+    <div id="gameStage"></div>
+    <div class="keys">Phím tắt: 1 / 2 chọn từ · R nghe lại · Enter câu tiếp</div>
+  </div>
+
+  <div id="writeView" hidden>
+    <div class="chips" id="writeLevels" role="group" aria-label="Chọn mức"></div>
+    <label class="stat" for="writeSet">Chọn bài</label>
+    <select class="g-select" id="writeSet"></select>
+    <div id="writeStage"></div>
+  </div>
 </div>
 
+<script src="voice.js"></script>
 <script src="data/lesson-01.js"></script>
 <script src="data/lesson-02.js"></script>
 <script src="data/lesson-03.js"></script>
@@ -141,21 +228,8 @@ function rebuild() {
 
 function esc(s) { return String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m])); }
 
-function speak(text) {
-  try {
-    const u = new SpeechSynthesisUtterance(text.split('/')[0].replace(/\(.*?\)/g, '').trim());
-    u.lang = 'en-GB'; u.rate = 0.9;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-  } catch (e) {}
-}
-
-function speakSentence(text) {
-  try {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-GB'; u.rate = state.slow ? 0.65 : 0.9;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-  } catch (e) {}
-}
+function speak(text) { Voice.speak(text.split('/')[0].replace(/\(.*?\)/g, '').trim(), 0.9); }
+function speakSentence(text) { Voice.speak(text, state.slow ? 0.65 : 0.9); }
 
 function updateStat() {
   const l = cur();
@@ -221,6 +295,7 @@ $('slow').onclick = e => { state.slow = !state.slow; e.currentTarget.setAttribut
 $('reset').onclick = () => { const l = cur(); l.cards.forEach(c => delete known[key(l, c)]); save(); rebuild(); };
 
 document.addEventListener('keydown', e => {
+  if (window.soundGameOpen || window.writeGameOpen) return;
   if (e.key === 'ArrowRight') go(1);
   else if (e.key === 'ArrowLeft') go(-1);
   else if (e.key === ' ') { e.preventDefault(); flip(); }
@@ -237,5 +312,22 @@ if (missing.length) {
 if (DATA.length) rebuild();
 else document.querySelectorAll('.row, .stat, .bar, .keys').forEach(x => { x.style.display = 'none'; });
 </script>
+<script>
+// Chuyển giữa thẻ từ, trò chơi nghe âm và luyện viết.
+function openTab(name) {
+  window.soundGameOpen = name === 'Game'; window.writeGameOpen = name === 'Write';
+  [['Cards', 'cardsView'], ['Game', 'gameView'], ['Write', 'writeView']].forEach(([n, view]) => {
+    $(view).hidden = n !== name; $('tab' + n).setAttribute('aria-pressed', String(n === name));
+  });
+  Voice.stop();
+  document.dispatchEvent(new Event('tabchange'));
+}
+['Cards', 'Game', 'Write'].forEach(n => { $('tab' + n).onclick = () => openTab(n); });
+</script>
+<script src="data/sounds.js"></script>
+<script src="sound-game.js"></script>
+<script src="data/spelling.js"></script>
+<script src="data/writing.js"></script>
+<script src="writing-game.js"></script>
 </body>
 </html>
