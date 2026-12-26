@@ -82,7 +82,7 @@ window.SOUNDS = [
   ["chain", "/tʃeɪn/", "dây xích", "Jane", "/dʒeɪn/", "Jane (tên người)"],
   ["rich", "/rɪtʃ/", "giàu", "ridge", "/rɪdʒ/", "sườn núi"],
   ["chin", "/tʃɪn/", "cái cằm", "gin", "/dʒɪn/", "rượu gin"],
-  ["cheer", "/tʃɪə/", "reo hò, cổ vũ", "jeer", "/dʒɪə/", "chế nhạo"],
+  ["cheer", "/tʃɪə(r)/", "reo hò, cổ vũ", "jeer", "/dʒɪə(r)/", "chế nhạo"],
   ["batch", "/bætʃ/", "một mẻ, một lô", "badge", "/bædʒ/", "huy hiệu"]
 ]},
 {"lesson": 8, "a": "t", "b": "d", "pairs": [
@@ -106,45 +106,45 @@ window.SOUNDS = [
   ["firm", "/fɜːm/", "chắc; công ty", "foam", "/fəʊm/", "bọt"]
 ]},
 {"lesson": 10, "a": "iː", "b": "ɪə", "pairs": [
-  ["bee", "/biː/", "con ong", "beer", "/bɪə/", "bia"],
-  ["he", "/hiː/", "anh ấy", "here", "/hɪə/", "ở đây"],
-  ["knee", "/niː/", "đầu gối", "near", "/nɪə/", "gần"],
-  ["pea", "/piː/", "hạt đậu", "pier", "/pɪə/", "cầu tàu"],
+  ["bee", "/biː/", "con ong", "beer", "/bɪə(r)/", "bia"],
+  ["he", "/hiː/", "anh ấy", "here", "/hɪə(r)/", "ở đây"],
+  ["knee", "/niː/", "đầu gối", "near", "/nɪə(r)/", "gần"],
+  ["pea", "/piː/", "hạt đậu", "pier", "/pɪə(r)/", "cầu tàu"],
   ["bead", "/biːd/", "hạt cườm", "beard", "/bɪəd/", "râu"],
-  ["tea", "/tiː/", "trà", "tier", "/tɪə/", "tầng, bậc"],
-  ["fee", "/fiː/", "phí", "fear", "/fɪə/", "nỗi sợ"]
+  ["tea", "/tiː/", "trà", "tier", "/tɪə(r)/", "tầng, bậc"],
+  ["fee", "/fiː/", "phí", "fear", "/fɪə(r)/", "nỗi sợ"]
 ]},
 {"lesson": 11, "a": "ɪə", "b": "eə", "pairs": [
-  ["ear", "/ɪə/", "cái tai", "air", "/eə/", "không khí"],
-  ["here", "/hɪə/", "ở đây", "hair", "/heə/", "tóc"],
-  ["beer", "/bɪə/", "bia", "bear", "/beə/", "con gấu"],
-  ["cheer", "/tʃɪə/", "reo hò, cổ vũ", "chair", "/tʃeə/", "cái ghế"],
-  ["fear", "/fɪə/", "nỗi sợ", "fair", "/feə/", "công bằng"],
-  ["dear", "/dɪə/", "thân mến", "dare", "/deə/", "dám"],
-  ["pier", "/pɪə/", "cầu tàu", "pear", "/peə/", "quả lê"],
-  ["steer", "/stɪə/", "lái", "stair", "/steə/", "bậc thang"]
+  ["ear", "/ɪə(r)/", "cái tai", "air", "/eə(r)/", "không khí"],
+  ["here", "/hɪə(r)/", "ở đây", "hair", "/heə(r)/", "tóc"],
+  ["beer", "/bɪə(r)/", "bia", "bear", "/beə(r)/", "con gấu"],
+  ["cheer", "/tʃɪə(r)/", "reo hò, cổ vũ", "chair", "/tʃeə(r)/", "cái ghế"],
+  ["fear", "/fɪə(r)/", "nỗi sợ", "fair", "/feə(r)/", "công bằng"],
+  ["dear", "/dɪə(r)/", "thân mến", "dare", "/deə(r)/", "dám"],
+  ["pier", "/pɪə(r)/", "cầu tàu", "pear", "/peə(r)/", "quả lê"],
+  ["steer", "/stɪə(r)/", "lái", "stair", "/steə(r)/", "bậc thang"]
 ]},
 {"lesson": 11, "a": "e", "b": "eɪ", "pairs": [
   ["pen", "/pen/", "bút mực", "pain", "/peɪn/", "cơn đau"],
   ["wet", "/wet/", "ướt", "wait", "/weɪt/", "chờ"],
   ["test", "/test/", "bài kiểm tra", "taste", "/teɪst/", "nếm, vị"],
-  ["pepper", "/ˈpepə/", "hạt tiêu", "paper", "/ˈpeɪpə/", "giấy"],
+  ["pepper", "/ˈpepə(r)/", "hạt tiêu", "paper", "/ˈpeɪpə(r)/", "giấy"],
   ["get", "/ɡet/", "lấy, nhận được", "gate", "/ɡeɪt/", "cổng"],
   ["let", "/let/", "để, cho phép", "late", "/leɪt/", "muộn"],
   ["sell", "/sel/", "bán", "sail", "/seɪl/", "chèo thuyền buồm"],
-  ["letter", "/ˈletə/", "lá thư", "later", "/ˈleɪtə/", "lát nữa"]
+  ["letter", "/ˈletə(r)/", "lá thư", "later", "/ˈleɪtə(r)/", "lát nữa"]
 ]},
 {"lesson": 12, "a": "ɔː", "b": "ɔɪ", "pairs": [
   ["all", "/ɔːl/", "tất cả", "oil", "/ɔɪl/", "dầu"],
   ["ball", "/bɔːl/", "quả bóng", "boil", "/bɔɪl/", "đun sôi, luộc"],
   ["corn", "/kɔːn/", "bắp, ngô", "coin", "/kɔɪn/", "đồng xu"],
-  ["tore", "/tɔː/", "đã xé", "toy", "/tɔɪ/", "đồ chơi"],
+  ["tore", "/tɔː(r)/", "đã xé", "toy", "/tɔɪ/", "đồ chơi"],
   ["jaw", "/dʒɔː/", "cái hàm", "joy", "/dʒɔɪ/", "niềm vui"],
-  ["bore", "/bɔː/", "làm chán", "boy", "/bɔɪ/", "cậu bé"],
-  ["roar", "/rɔː/", "gầm", "Roy", "/rɔɪ/", "Roy (tên người)"]
+  ["bore", "/bɔː(r)/", "làm chán", "boy", "/bɔɪ/", "cậu bé"],
+  ["roar", "/rɔː(r)/", "gầm", "Roy", "/rɔɪ/", "Roy (tên người)"]
 ]},
 {"lesson": 14, "a": "ɑː", "b": "aɪ", "pairs": [
-  ["bar", "/bɑː/", "quán bar, thanh", "buy", "/baɪ/", "mua"],
+  ["bar", "/bɑː(r)/", "quán bar, thanh", "buy", "/baɪ/", "mua"],
   ["heart", "/hɑːt/", "trái tim", "height", "/haɪt/", "chiều cao"],
   ["bark", "/bɑːk/", "sủa", "bike", "/baɪk/", "xe đạp"],
   ["hard", "/hɑːd/", "cứng, khó", "hide", "/haɪd/", "trốn, giấu"],
@@ -154,7 +154,7 @@ window.SOUNDS = [
   ["mark", "/mɑːk/", "điểm, dấu", "Mike", "/maɪk/", "Mike (tên người)"]
 ]},
 {"lesson": 14, "a": "ɑː", "b": "aʊ", "pairs": [
-  ["car", "/kɑː/", "ô tô", "cow", "/kaʊ/", "con bò"],
+  ["car", "/kɑː(r)/", "ô tô", "cow", "/kaʊ/", "con bò"],
   ["art", "/ɑːt/", "nghệ thuật", "out", "/aʊt/", "ở ngoài"],
   ["arch", "/ɑːtʃ/", "mái vòm", "ouch", "/aʊtʃ/", "ối, đau quá!"],
   ["start", "/stɑːt/", "bắt đầu", "stout", "/staʊt/", "to béo, chắc nịch"],
@@ -183,7 +183,7 @@ window.SOUNDS = [
 ]},
 {"lesson": 0, "a": "ʃ", "b": "tʃ", "pairs": [
   ["shop", "/ʃɒp/", "cửa hàng", "chop", "/tʃɒp/", "băm, thái"],
-  ["share", "/ʃeə/", "chia sẻ", "chair", "/tʃeə/", "cái ghế"],
+  ["share", "/ʃeə(r)/", "chia sẻ", "chair", "/tʃeə(r)/", "cái ghế"],
   ["wash", "/wɒʃ/", "rửa, giặt", "watch", "/wɒtʃ/", "xem; đồng hồ"],
   ["sheep", "/ʃiːp/", "con cừu", "cheap", "/tʃiːp/", "rẻ"],
   ["shoes", "/ʃuːz/", "đôi giày", "choose", "/tʃuːz/", "chọn"],
@@ -214,7 +214,7 @@ window.SOUNDS = [
 {"lesson": 0, "a": "ð", "b": "d", "pairs": [
   ["they", "/ðeɪ/", "họ", "day", "/deɪ/", "ngày"],
   ["then", "/ðen/", "sau đó", "den", "/den/", "hang thú"],
-  ["there", "/ðeə/", "ở đó", "dare", "/deə/", "dám"],
+  ["there", "/ðeə(r)/", "ở đó", "dare", "/deə(r)/", "dám"],
   ["those", "/ðəʊz/", "những cái kia", "doze", "/dəʊz/", "ngủ gật"],
   ["though", "/ðəʊ/", "mặc dù", "dough", "/dəʊ/", "bột nhào"],
   ["than", "/ðæn/", "hơn (so sánh)", "Dan", "/dæn/", "Dan (tên người)"],
@@ -267,7 +267,7 @@ window.SOUNDS = [
   ["pie", "/paɪ/", "bánh nướng", "buy", "/baɪ/", "mua"],
   ["pack", "/pæk/", "đóng gói", "back", "/bæk/", "lưng, phía sau"],
   ["pig", "/pɪɡ/", "con lợn", "big", "/bɪɡ/", "to, lớn"],
-  ["pear", "/peə/", "quả lê", "bear", "/beə/", "con gấu"],
+  ["pear", "/peə(r)/", "quả lê", "bear", "/beə(r)/", "con gấu"],
   ["park", "/pɑːk/", "công viên", "bark", "/bɑːk/", "sủa"]
 ]},
 {"lesson": 0, "a": "s", "b": "ʃ", "pairs": [

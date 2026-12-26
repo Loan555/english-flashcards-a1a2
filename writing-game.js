@@ -4,7 +4,7 @@
 (() => {
   const LEVELS = ['Chính tả', 'Sắp xếp câu', 'Viết câu', 'Viết đoạn'];
   const WORDS = 10, SENTENCES = 8, MIN_WORDS = 10;
-  const K = { best: 'flash-a1a2-write-best', draft: 'flash-a1a2-write-draft', mine: 'flash-a1a2-write-mine', spelt: 'flash-a1a2-write-spelt' };
+  const K = { best: 'flash-a1a2-write-best', draft: 'flash-a1a2-write-draft', mine: 'flash-a1a2-write-mine', spelt: 'flash-a1a2-write-spelt', picks: 'flash-a1a2-write-picks' };
   const load = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
   const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
   const best = load(K.best), drafts = load(K.draft), mine = load(K.mine), spelt = load(K.spelt);
@@ -70,16 +70,74 @@
     raw.forEach((r, n) => { const c = clean(r).replace(/-/g, ' ').split(' ').filter(Boolean); c.forEach((w, k) => expand(w, c[k + 1] || clean(raw[n + 1] || '')).split(' ').forEach(x => out.push({ n, x }))); });
     return { raw, out };
   }
-  const marked = (p, keep) => p.raw.map((r, n) => { const bad = p.out.some((o, k) => o.n === n && !keep.has(k)); return bad ? '<mark>' + esc(r) + '</mark>' : esc(r); }).join(' ');
   function diffSentence(it, typed) {
     const T = parts(typed); let top = null;
-    it.answers.forEach(a => { const P = parts(a), d = lcs(T.out.map(o => o.x), P.out.map(o => o.x)); const cost = T.out.length + P.out.length - 2 * d.len; if (!top || cost < top.cost) top = { cost, a, P, d }; });
-    return { typed: marked(T, top.d.A), answer: marked(top.P, top.d.B), nearest: top.a };
+    it.answers.forEach(a => { const P = parts(a), d = lcs(T.out.map(o => o.x), P.out.map(o => o.x)); const cost = T.out.length + P.out.length - 2 * d.len; if (!top || cost < top.cost) top = { cost, a }; });
+    return { nearest: top.a };
   }
-  function diffLetters(typed, answer) {
-    const a = [...typed], b = [...answer], d = lcs(a.map(c => c.toLowerCase()), b.map(c => c.toLowerCase()));
-    const show = (x, keep) => x.map((c, i) => (keep.has(i) ? esc(c) : '<mark>' + (c === ' ' ? '&nbsp;' : esc(c)) + '</mark>')).join('');
-    return { typed: show(a, d.A), answer: show(b, d.B) };
+  // Xếp hai dãy thẳng cột (khoảng cách sửa ngắn nhất): mỗi cột là [vị trí ở a, vị trí ở b, có khớp không]; -1 là chỗ trống.
+  function align(a, b) {
+    const D = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0)), cost = (i, j) => (a[i] === b[j] ? 0 : 1);
+    for (let i = a.length; i >= 0; i--) for (let j = b.length; j >= 0; j--) {
+      if (i === a.length || j === b.length) D[i][j] = a.length - i + b.length - j;
+      else D[i][j] = Math.min(D[i + 1][j + 1] + cost(i, j), D[i + 1][j] + 1, D[i][j + 1] + 1);
+    }
+    const cols = [];
+    for (let i = 0, j = 0; i < a.length || j < b.length;) {
+      if (i < a.length && j < b.length && D[i][j] === D[i + 1][j + 1] + cost(i, j)) { cols.push([i, j, a[i] === b[j]]); i++; j++; }
+      else if (j < b.length && D[i][j] === D[i][j + 1] + 1) cols.push([-1, j++, false]);
+      else cols.push([i++, -1, false]);
+    }
+    return cols;
+  }
+  // Cột [đã viết, đúng, khớp] cho chữ cái và cho từ.
+  const letterCols = (typed, answer) => { const a = [...typed], b = [...answer]; return align([...typed.toLowerCase()], [...answer.toLowerCase()]).map(c => [a[c[0]] || '', b[c[1]] || '', c[2]]); };
+  function wordCols(typed, answer) {
+    const T = parts(typed), P = parts(answer), out = [];
+    let lastT = -1, lastP = -1;
+    // Gộp các mảnh của cùng một từ, ví dụ don't = do + not.
+    align(T.out.map(o => o.x), P.out.map(o => o.x)).forEach(([i, j, ok]) => {
+      const n = i < 0 ? -1 : T.out[i].n, m = j < 0 ? -1 : P.out[j].n;
+      let c = out[out.length - 1];
+      if (!c || !((n >= 0 && n === lastT) || (m >= 0 && m === lastP))) out.push(c = [[], [], true]);
+      if (n >= 0 && n !== lastT) { c[0].push(T.raw[n]); lastT = n; }
+      if (m >= 0 && m !== lastP) { c[1].push(P.raw[m]); lastP = m; }
+      c[2] = c[2] && ok;
+    });
+    return out.map(c => [c[0].join(' '), c[1].join(' '), c[2]]);
+  }
+  // Câu ngắn nói rõ sai ở đâu. unit: 'chữ ' (chính tả) hoặc 'từ ' (viết câu).
+  function tipText(cols, unit) {
+    const gap = unit === 'từ ' ? ' ' : '', bare = s => (gap ? s.replace(/^[“"(]+|[.,!?;:”")]+$/g, '') : s), low = s => bare(s).toLowerCase(), tips = [];
+    const name = s => (s === ' ' ? 'dấu cách' : s === '-' ? 'dấu gạch nối' : unit + '“' + bare(s) + '”');
+    const where = (k, side) => { const before = cols.slice(0, k).map(c => c[side]).filter(Boolean).slice(gap ? -1 : -2).map(bare).join(gap).trim(); return !cols.slice(k + 1).some(c => c[side]) ? ' ở cuối' : before ? ' sau “' + before + '”' : k ? '' : ' ở đầu'; };
+    for (let k = 0; k < cols.length; k++) {
+      const [x, y, ok] = cols[k], n = cols[k + 1];
+      if (ok) continue;
+      if (x && y && n && !n[2] && n[0] && n[1] && low(x) === low(n[1]) && low(y) === low(n[0])) { tips.push('đảo chỗ: “' + bare(x) + gap + bare(n[0]) + '” phải là “' + bare(y) + gap + bare(n[1]) + '”'); k++; }
+      else tips.push(!x ? 'thiếu ' + name(y) + where(k, 1) : !y ? 'thừa ' + name(x) + where(k, 0) : name(x) + ' phải là ' + name(y));
+    }
+    const s = tips.length > 3 ? 'có ' + tips.length + ' chỗ khác, xem phần đánh dấu ở trên' : tips.join('; ');
+    return s && s[0].toUpperCase() + s.slice(1) + '.';
+  }
+  function diffHtml(cols, unit, label, typed, answer) {
+    const wrong = cols.filter(c => !c[2]).length, say = tip => '<p class="sr">Bạn viết: ' + esc(typed || '(trống)') + '<br>' + label + ': ' + esc(answer) + '<br>' + esc(tip) + '</p>';
+    // Khác quá nhiều thì so từng chữ chỉ thêm rối.
+    if (wrong > cols.length / 2) return '<div class="w-line w-diff w-plain">' + say('') + '<div aria-hidden="true"><p>Bạn viết: <b class="w-x">' + esc(typed || '(trống)') + '</b></p><p>' + label + ': <b class="w-v">' + esc(answer) + '</b></p></div></div>';
+    const cell = (s, cls) => '<i' + (cls ? ' class="' + cls + '"' : '') + '>' + (s === ' ' ? (cls ? '␣' : '&nbsp;') : s ? esc(s) : '&nbsp;') + '</i>';
+    const col = c => '<span class="w-col">' + cell(c[0], c[2] ? '' : c[0] ? 'w-x' : 'w-gap') + cell(c[1], c[2] || !c[1] ? '' : 'w-v') + '</span>';
+    const groups = [[]];
+    cols.forEach(c => { groups[groups.length - 1].push(c); if (unit === 'từ ' || c[1] === ' ') groups.push([]); });
+    const tip = tipText(cols, unit);
+    return '<div class="w-line w-diff' + (unit === 'từ ' ? ' w-sent' : '') + '">' + say(tip) + '<div class="w-cols" aria-hidden="true"><span class="w-col w-lab"><i>Bạn viết</i><i>' + label + '</i></span><span class="w-words">' +
+      groups.map(w => '<span class="w-word">' + w.map(col).join('') + '</span>').join('') + '</span></div>' + (tip ? '<p class="w-tip" aria-hidden="true">✎ ' + esc(tip) + '</p>' : '') + '</div>';
+  }
+  function letterErrors(typed, a) {
+    // Có nhiều cách viết đúng thì so với cách gần nhất.
+    const rate = w => letterCols(typed, w).filter(c => !c[2]).length;
+    let word = a.word;
+    [a.word, ...a.also].forEach(w => { if (rate(w) < rate(word)) word = w; });
+    return diffHtml(letterCols(typed, word), 'chữ ', 'Đúng là', typed, word);
   }
 
   /* ---------- Từ cho phần chính tả ---------- */
@@ -150,9 +208,23 @@
 
   /* ---------- Lượt chơi ---------- */
   const shuffled = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
-  const inLesson = x => g.lesson === 'all' || x.lesson === Number(g.lesson);
+  // g.lesson: 'all' = mọi bài, 'pick' = các bài trong g.picks, còn lại là số bài.
+  g.picks = (load(K.picks).ids || []).filter(id => DATA.some(l => l.id === id));
+  const inLesson = x => g.lesson === 'all' || (g.lesson === 'pick' ? g.picks.includes(x.lesson) : x.lesson === Number(g.lesson));
+  const noPick = () => g.lesson === 'pick' && !g.picks.length;
   const way = () => (Voice.missing() ? 'mean' : g.way);
-  const bestKey = () => g.level + (g.level === 1 ? (g.phase === 'start' ? way() : g.used) : '') + '|' + g.lesson;
+  const bestKey = () => g.level + (g.level === 1 ? (g.phase === 'start' ? way() : g.used) : '') + '|' + (g.lesson === 'pick' ? 'pick:' + g.picks.slice().sort((a, b) => a - b).join(',') : g.lesson);
+
+  // Trộn bài tự chọn: lấy lần lượt từng bài để bài nhiều từ không lấn át bài ít từ.
+  function mixed(list, n) {
+    list = shuffled(list);
+    if (g.lesson !== 'pick') return list.slice(0, n);
+    const by = new Map(), out = [];
+    list.forEach(x => by.set(x.lesson, (by.get(x.lesson) || []).concat(x)));
+    const rows = shuffled([...by.values()]);
+    for (let k = 0; out.length < n && rows.some(r => r.length > k); k++) rows.forEach(r => { if (r[k] && out.length < n) out.push(r[k]); });
+    return shuffled(out);
+  }
 
   // Đếm theo từ: hai thẻ “suit” dùng chung một dấu nên chỉ tính một lần.
   const left = w => new Set(CARDS.filter(inLesson).flatMap(c => c.asks).filter(a => fits(a, w) && !learned(a)).map(partKey)).size;
@@ -162,8 +234,9 @@
     let list; g.review = !!review;
     if (g.level === 1) {
       const w = way(); g.used = w;
-      list = only || shuffled(CARDS.filter(inLesson)).map(c => shuffled(c.asks.filter(a => fits(a, w) && (review || !learned(a))))[0]).filter((a, n, all) => a && all.findIndex(b => b && partKey(b) === partKey(a)) === n).slice(0, WORDS);
-    } else list = only || shuffled(ITEMS.filter(inLesson)).slice(0, SENTENCES);
+      const seen = new Set();
+      list = only || mixed(shuffled(CARDS.filter(inLesson)).map(c => shuffled(c.asks.filter(a => fits(a, w) && (review || !learned(a))))[0]).filter(a => a && !seen.has(partKey(a)) && seen.add(partKey(a))), WORDS);
+    } else list = only || mixed(ITEMS.filter(inLesson), SENTENCES);
     Object.assign(g, { list: list.slice(), total: list.length, i: 0, score: 0, missed: [], practice: !!only, phase: 'ask' });
     fresh();
   }
@@ -239,8 +312,23 @@
     if (on && phone()) [0, 100, 400].forEach(ms => setTimeout(() => { if (document.body.classList.contains('compact')) scrollTo(0, 0); }, ms));
   }
 
+  function drawPicks() {
+    const box = $('writePicks');
+    box.hidden = g.lesson !== 'pick' || (g.phase !== 'start' && g.phase !== 'end');
+    if (box.hidden) return;
+    box.querySelectorAll('[data-pick]').forEach(b => b.setAttribute('aria-pressed', String(g.picks.includes(Number(b.dataset.pick)))));
+    $('wPickNone').disabled = !g.picks.length;
+    $('wPickCount').textContent = 'Đã chọn ' + g.picks.length + ' bài';
+  }
+  function setPicks(ids) { g.picks = ids; store(K.picks, { ids }); reset(); }
+
   function draw() {
+    drawPicks();
     compact(window.writeGameOpen && (g.level === 1 || g.level === 3) && (g.phase === 'ask' || g.phase === 'answer'));
+    if (noPick() && g.phase === 'start') {
+      $('writeStage').innerHTML = '<div class="done"><h2>' + LEVELS[g.level - 1] + '</h2><p>Hãy bấm chọn một hoặc nhiều bài ở phía trên để trộn.</p></div>';
+      return;
+    }
     if (g.level === 4) return drawParagraph();
     if (g.phase === 'start') return drawStart();
     if (g.phase === 'end') return drawEnd();
@@ -268,7 +356,7 @@
       '<div class="g-actions w-ways"><button class="tool" id="wAll" aria-pressed="' + g.all + '">Ôn lại cả từ đã thuộc</button></div>' +
       (none ? '<p class="g-warn">Không có giọng đọc, nên phần này dùng cách xem nghĩa.</p>' : '');
     if (g.level === 1 && !g.all && !left(way())) {
-      $('writeStage').innerHTML = '<div class="done"><h2>🎉 Bạn đã thuộc hết từ của ' + (g.lesson === 'all' ? 'tất cả các bài' : 'bài này') + '</h2><p>Hãy chọn bài khác ở ô phía trên, hoặc bấm “Ôn lại cả từ đã thuộc”.</p>' + ways + '</div>';
+      $('writeStage').innerHTML = '<div class="done"><h2>🎉 Bạn đã thuộc hết từ của ' + (g.lesson === 'all' ? 'tất cả các bài' : g.lesson === 'pick' ? 'các bài đã chọn' : 'bài này') + '</h2><p>Hãy chọn bài khác ở ô phía trên, hoặc bấm “Ôn lại cả từ đã thuộc”.</p>' + ways + '</div>';
       bindWays(); return;
     }
     const s = SETS.find(x => String(x.lesson) === g.lesson);
@@ -298,9 +386,9 @@
       '<div class="g-actions w-tools">' + (done || a.hearOk ? '<button class="tool" id="wPlay">🔊 ' + (hear || done ? 'Nghe lại' : 'Nghe (gợi ý)') + '</button>' : '') + (done ? '' : '<button class="tool" id="wHint"' + (g.hints >= most ? ' disabled' : '') + '>💡 ' + (g.hints ? 'Thêm một chữ' : 'Chữ cái đầu') + '</button>') + '</div></div>';
     if (!done) html += entry('Viết từ tiếng Anh');
     else {
-      const d = diffLetters(g.typed.trim(), a.word), c = a.card;
-      html += '<div id="wResult" aria-live="polite">' + verdict('Chưa đúng.') + (g.ok ? '' : '<p class="w-line">Bạn viết: <span class="w-en">' + d.typed + '</span></p><p class="w-line">Đúng là: <span class="w-en">' + d.answer + '</span></p>') +
-        '<div class="w-card"><b>' + esc(c.w) + '</b> <span class="ipa">' + esc(c.p) + '</span><br>' + esc(c.m) + '<br><i>“' + esc(c.e) + '”</i></div>' + (g.ok ? knownHtml(a) : '') + '</div>' + '<div class="w-end">' + nextBtn() + '</div>';
+      const c = a.card;
+      html += '<div id="wResult" aria-live="polite">' + verdict('Chưa đúng.') + (g.ok ? '' : letterErrors(g.typed.trim(), a)) +
+        '<div class="w-card"><b>' + esc(c.w) + '</b> ' + ipaHtml(c) + '<br>' + esc(c.m) + '<br><i>“' + esc(c.e) + '”</i></div>' + (g.ok ? knownHtml(a) : '') + '</div>' + '<div class="w-end">' + nextBtn() + '</div>';
     }
     $('writeStage').innerHTML = html;
     if ($('wForget')) $('wForget').onclick = () => { g.undone = learned(a); setLearned(a, !g.undone); draw(); $('wForget').focus({ preventScroll: true }); };
@@ -339,7 +427,7 @@
       if (g.ok) html += '<p class="w-line w-en">' + esc(g.typed.trim()) + '</p>' + answersHtml(it);
       else {
         const d = diffSentence(it, g.typed);
-        html += '<p class="w-line">Bạn viết: <span class="w-en">' + d.typed + '</span></p><p class="w-line">So với: <span class="w-en">' + d.answer + '</span></p>' + answersHtml(it) +
+        html += diffHtml(wordCols(g.typed.trim(), d.nearest), 'từ ', 'So với', g.typed.trim(), d.nearest) + answersHtml(it) +
           '<p class="stat">Một câu có thể có nhiều cách viết đúng ngoài danh sách này.</p>';
       }
       html += '</div>' + (g.ok ? '' : '<div class="w-end two">' + btn('wRetype', 'Gõ lại câu này') + btn('wMine', 'Câu của tôi cũng đúng') + '</div>') + '<div class="w-end">' + nextBtn() + '</div>';
@@ -363,7 +451,7 @@
     const s = SETS.find(x => String(x.lesson) === g.lesson);
     if (!s) {
       $('writeStage').innerHTML = '<div class="done"><h2>Viết đoạn</h2><p>Hãy chọn một bài ở ô phía trên, hoặc để máy chọn giúp bạn.</p>' + btn('wPick', '🎲 Chọn đề ngẫu nhiên', 'ok') + '</div>';
-      $('wPick').onclick = () => { g.lesson = String(SETS[Math.floor(Math.random() * SETS.length)].lesson); $('writeSet').value = g.lesson; draw(); };
+      $('wPick').onclick = () => { const from = g.lesson === 'pick' ? SETS.filter(inLesson) : SETS; g.lesson = String(from[Math.floor(Math.random() * from.length)].lesson); $('writeSet').value = g.lesson; draw(); };
       return;
     }
     const t = s.task, li = a => a.map(x => '<li>' + esc(x) + '</li>').join('');
@@ -394,7 +482,10 @@
   }
 
   /* ---------- Khởi động ---------- */
-  $('writeSet').innerHTML = '<option value="all">Trộn tất cả các bài</option>' + DATA.map(l => '<option value="' + l.id + '">' + esc(lessonName(l)) + '</option>').join('');
+  $('writeSet').innerHTML = '<option value="all">Trộn tất cả các bài</option><option value="pick">Trộn các bài tự chọn…</option>' + DATA.map(l => '<option value="' + l.id + '">' + esc(lessonName(l)) + '</option>').join('');
+  $('writePicks').innerHTML = '<div class="w-pickbar"><span class="stat" id="wPickCount" role="status"></span><button class="tool" id="wPickNone">Bỏ chọn hết</button></div>' + DATA.map(l => '<button class="chip" data-pick="' + l.id + '" aria-pressed="false">' + esc(lessonName(l)) + '</button>').join('');
+  $('writePicks').querySelectorAll('[data-pick]').forEach(b => { const id = Number(b.dataset.pick); b.onclick = () => setPicks(g.picks.includes(id) ? g.picks.filter(x => x !== id) : g.picks.concat(id)); });
+  $('wPickNone').onclick = () => setPicks([]);
   $('writeSet').onchange = e => { g.lesson = e.target.value; reset(); };
   document.addEventListener('tabchange', () => {
     if (!window.writeGameOpen) {

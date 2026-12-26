@@ -46,6 +46,8 @@ h1{font-size:1.25rem;margin:0 0 4px}
 .done{text-align:center;padding:50px 20px;background:var(--card);border:1px solid var(--line);border-radius:16px}
 .done h2{margin:0 0 8px}
 #loadError{background:var(--no-soft);color:var(--no);border:1px solid var(--no);border-radius:10px;padding:10px 14px;font-size:.9rem}
+[data-accent=en-US] .uk,html:not([data-accent=en-US]) .us{display:none}.usw{font-size:.9rem;color:var(--mute);margin-top:4px}.w-card .ipa,.w-card .usw{display:inline}.w-card .usw{margin-left:4px}[data-accent=en-US] .w-card .us{display:inline}html:not([data-accent=en-US]) .w-card .us{display:none}
+.accent{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.accent .stat{margin:0}#rNote{margin:0 0 12px}#voiceBox summary{cursor:pointer;color:var(--accent);font-size:.9rem;padding:6px 0}#voiceBox[open]{flex-basis:100%}#voicePick{flex:1;min-width:0;width:auto;margin:0}.camb{color:var(--accent);font-size:.8rem;white-space:nowrap;display:inline-block;padding:6px 4px}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 [hidden]{display:none!important}
 .g-top{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
@@ -72,9 +74,16 @@ h1{font-size:1.25rem;margin:0 0 4px}
 .w-text{font-size:1rem;line-height:1.5;resize:vertical}
 .w-notice{color:var(--no);font-size:.9rem;margin:4px 0}
 .w-line{margin:6px 0}.w-en{font-size:1.1rem;font-weight:600}
-.w-line mark{background:var(--no-soft);color:var(--no);border-radius:4px;padding:0 2px;text-decoration:underline}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.w-diff p{margin:4px 0}.w-diff b{font-size:1.15rem}.w-cols{display:flex;gap:10px}.w-words{display:flex;flex-wrap:wrap;row-gap:8px;min-width:0}.w-word{display:flex;flex-wrap:wrap;row-gap:8px}
+.w-col{display:flex;flex-direction:column;gap:3px}.w-col i{font-style:normal;font-size:1.1rem;line-height:28px;height:28px;min-width:16px;text-align:center;border-radius:4px}.w-col i+i{font-size:1.3rem;font-weight:700}
+.w-col.w-lab{flex:none}.w-col.w-lab i{font-size:.85rem;font-weight:400;color:var(--mute);text-align:left}
+.w-sent .w-words{column-gap:6px}.w-sent .w-word i+i{font-size:1.1rem}.w-sent .w-col i{padding:0 2px}
+.w-x{background:var(--no-soft);color:var(--no);text-decoration:line-through}.w-v{background:var(--ok-soft);color:var(--ok);text-decoration:underline;text-underline-offset:3px}.w-diff b{border-radius:4px;padding:0 4px;overflow-wrap:anywhere}.w-col i.w-gap{border:2px dashed var(--no);line-height:24px}
+.w-diff .w-tip{color:var(--no);font-size:.95rem;margin-top:8px}
 .w-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;text-align:left}
 .w-card ul{margin:4px 0;padding-left:20px}.w-card .ipa{margin:0 6px;font-size:.95rem}.w-card summary{cursor:pointer}
+.w-pickbar{flex-basis:100%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);padding-bottom:4px}.w-pickbar .stat{margin:0}
 .w-known{display:flex;justify-content:space-between;align-items:center;gap:10px}.w-known .tool{flex:none}.compact .w-known{order:6}
 .w-check{display:block;padding:5px 0}
 .w-slot,.w-bank{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border-radius:12px;margin:10px 0}
@@ -84,7 +93,7 @@ h1{font-size:1.25rem;margin:0 0 4px}
 #voiceNote{margin-bottom:10px}#voiceLink{user-select:all;overflow-wrap:anywhere}
 .compact #voiceNote{padding:6px 10px;margin-bottom:6px;font-size:.8rem}.compact #voiceCopy,.compact #voiceLink{display:none}
 .w-exit{display:none}.w-bar{display:flex;gap:8px}
-.compact h1,.compact .tabs,.compact #writeLevels,.compact [for=writeSet],.compact #writeSet{display:none}
+.compact h1,.compact .tabs,.compact .accent,.compact #rNote,.compact #writeLevels,.compact [for=writeSet],.compact #writeSet,.compact #writePicks,#writePicks[hidden]{display:none}
 .compact .wrap{padding-top:6px}
 .compact #writeStage{display:flex;flex-direction:column}
 .compact #wResult{display:contents}
@@ -109,7 +118,7 @@ h1{font-size:1.25rem;margin:0 0 4px}
 button:disabled{opacity:.55;cursor:default}
 .g-opt:disabled,.w-tile:disabled{opacity:1}
 .keys{color:var(--mute);font-size:.78rem;text-align:center;margin-top:16px}
-@media(max-width:520px){.big{font-size:1.7rem}.mean{font-size:1.4rem}.card{height:300px}.chips{flex-wrap:nowrap;overflow-x:auto;position:relative;padding-bottom:4px}.chip{flex:none}#writeLevels{flex-wrap:wrap}}
+@media(max-width:520px){.big{font-size:1.7rem}.mean{font-size:1.4rem}.card{height:300px}.chips{flex-wrap:nowrap;overflow-x:auto;position:relative;padding-bottom:4px}.chip{flex:none}#writeLevels,#writePicks{flex-wrap:wrap}#writePicks{max-height:200px;overflow-y:auto}}
 </style>
 </head>
 <body>
@@ -120,6 +129,9 @@ button:disabled{opacity:.55;cursor:default}
     <button class="tool" id="tabGame" aria-pressed="false">🎧 Nghe âm</button>
     <button class="tool" id="tabWrite" aria-pressed="false">✍️ Luyện viết</button>
   </div>
+
+  <div class="accent" role="group" aria-label="Chọn phát âm Anh hoặc Mỹ"><span class="stat">🔊 Phát âm:</span><button class="tool" data-accent="en-GB" aria-pressed="true">Anh (UK)</button><button class="tool" data-accent="en-US" aria-pressed="false">Mỹ (US)</button><details id="voiceBox"><summary>Đổi giọng đọc</summary><div class="w-bar"><select class="g-sel" id="voicePick" aria-label="Giọng đọc"></select><button class="tool" id="voiceTest">🔊 Nghe thử</button></div></details><span class="stat" id="accentNote" role="status"></span></div>
+  <p class="stat" id="rNote">(r) trong phiên âm Anh: chỉ đọc khi từ ngay sau bắt đầu bằng nguyên âm.</p>
 
   <div class="g-warn" id="voiceNote" role="alert" hidden>Trình duyệt này không có giọng đọc. Hãy mở trang bằng Chrome để nghe. <button class="tool" id="voiceCopy">📋 Chép link trang</button> <span id="voiceLink" hidden></span></div>
 
@@ -158,6 +170,7 @@ button:disabled{opacity:.55;cursor:default}
     <div class="chips" id="writeLevels" role="group" aria-label="Chọn mức"></div>
     <label class="stat" for="writeSet">Chọn bài</label>
     <select class="g-select" id="writeSet"></select>
+    <div class="chips" id="writePicks" role="group" aria-label="Chọn các bài để trộn" hidden></div>
     <div id="writeStage"></div>
   </div>
 </div>
@@ -243,6 +256,15 @@ function updateStat() {
   $('barfill').style.width = (all.length ? (100 * k / all.length) : 0) + '%';
 }
 
+// Trang của từ trong từ điển Cambridge; thẻ có nhiều từ thì lấy từ đầu tiên.
+function cambridge(w) {
+  const head = w.replace(/\(.*?\)/g, ' ').split(/\/| – /)[0].toLowerCase().replace(/&/g, '-and-').replace(/['’?!.,]/g, '').trim().replace(/\s+/g, '-');
+  return 'https://dictionary.cambridge.org/dictionary/english/' + encodeURIComponent(head);
+}
+// Có sẵn cả phiên âm Anh và Mỹ; nút chọn giọng (voice.js) đặt html[data-accent], CSS hiện đúng một loại.
+function ipaHtml(c) {
+  return '<div class="ipa"><span class="uk">' + esc(c.p) + '</span><span class="us">' + esc(c.us || c.p) + '</span> <a class="camb" target="_blank" rel="noopener noreferrer" href="' + cambridge(c.w) + '" title="Nghe bản thu thật trong từ điển Cambridge">Cambridge ↗</a></div>' + (c.usw ? '<div class="usw us">US: ' + esc(c.usw) + '</div>' : '');
+}
 function render() {
   updateStat();
   const stage = $('stage');
@@ -254,10 +276,10 @@ function render() {
   const c = state.order[state.i], l = cur(), isK = !!known[key(l, c)];
   const front = state.viToEn
     ? '<div class="mean">' + esc(c.m) + '</div>'
-    : '<div class="big">' + esc(c.w) + '</div><div class="ipa">' + esc(c.p) + '</div>';
+    : '<div class="big">' + esc(c.w) + '</div>' + ipaHtml(c);
   const exBlock = '<div class="ex">“' + esc(c.e) + '”</div><button class="sayex" id="sayex" aria-label="Nghe câu ví dụ">🔊 Nghe câu ví dụ</button>';
   const back = state.viToEn
-    ? '<div class="big">' + esc(c.w) + '</div><div class="ipa">' + esc(c.p) + '</div>' + exBlock
+    ? '<div class="big">' + esc(c.w) + '</div>' + ipaHtml(c) + exBlock
     : '<div class="mean">' + esc(c.m) + '</div>' + exBlock;
   stage.innerHTML =
     '<div class="scene"><div class="card' + (state.flip ? ' flip' : '') + '" id="card">' +
@@ -266,7 +288,7 @@ function render() {
     '</div></div>' +
     '<div class="nav"><button class="btn" id="prev">← Trước</button><div class="pos">' + (state.i + 1) + ' / ' + state.order.length + '</div><button class="btn" id="next">Sau →</button></div>' +
     '<div class="judge"><button class="btn no" id="no">Chưa thuộc</button><button class="btn ok" id="ok">Đã thuộc ✓</button></div>';
-  $('card').onclick = e => { if (e.target.closest('.say')) return; flip(); };
+  $('card').onclick = e => { if (e.target.closest('.say,.camb')) return; flip(); };
   $('say1').onclick = e => { e.stopPropagation(); speak(c.w); };
   $('say2').onclick = e => { e.stopPropagation(); speak(c.w); };
   $('sayex').onclick = e => { e.stopPropagation(); speakSentence(c.e); };

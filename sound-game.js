@@ -12,7 +12,7 @@
   const game = { set: 'all', phase: 'start', list: [], i: 0, score: 0, picked: -1, wrong: [], slow: false };
   let best = {};
   try { best = JSON.parse(localStorage.getItem(BEST_KEY) || '{}') || {}; } catch (e) {}
-  const say = word => Voice.speak(word, game.slow ? 0.6 : 0.85);
+  const say = word => Voice.speak(word, game.slow ? 0.6 : 0.85, 'en-GB');
 
   function shuffled(a) {
     a = a.slice();
