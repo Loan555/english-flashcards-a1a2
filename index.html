@@ -117,6 +117,7 @@ h1{font-size:1.25rem;margin:0 0 4px}
 .compact #wSampleBox{order:9}
 button:disabled{opacity:.55;cursor:default}
 .g-opt:disabled,.w-tile:disabled{opacity:1}
+#progress{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px;margin:0 0 14px}#progress p{margin:4px 0 8px}.p-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#pConfirm{margin:0}#pConfirm .btn{flex:1}.p-file{display:inline-block;position:relative;overflow:hidden;margin-bottom:10px}.p-file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.p-file:focus-within{outline:2px solid var(--accent)}#pText{font-size:1rem;font-weight:400;text-align:left;width:100%;box-sizing:border-box;display:block;margin:6px 0 8px}.p-text{display:block}#pText{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}.p-draft{display:block;padding:4px 0 10px}.p-msg{color:var(--ok);font-size:.95rem}.p-msg.bad{color:var(--no)}.p-msg:empty{display:none}
 .keys{color:var(--mute);font-size:.78rem;text-align:center;margin-top:16px}
 @media(max-width:520px){.big{font-size:1.7rem}.mean{font-size:1.4rem}.card{height:300px}.chips{flex-wrap:nowrap;overflow-x:auto;position:relative;padding-bottom:4px}.chip{flex:none}#writeLevels,#writePicks{flex-wrap:wrap}#writePicks{max-height:200px;overflow-y:auto}}
 </style>
@@ -149,6 +150,22 @@ button:disabled{opacity:.55;cursor:default}
     <button class="tool" id="slow" aria-pressed="false">🐢 Đọc chậm</button>
     <span class="grow"></span>
     <button class="tool" id="reset">Làm lại bài này</button>
+    <button class="tool" id="pOpen" aria-expanded="false" aria-controls="progress">💾 Tiến độ</button>
+  </div>
+  <div id="progress" hidden>
+    <b>Xuất tiến độ</b>
+    <p class="stat">Lưu từ đã thuộc, điểm cao nhất, câu bạn tự thêm và bài viết nháp của cả ba phần.</p>
+    <label class="stat p-draft" id="pDraftRow"><input type="checkbox" id="pDrafts" checked> Kèm bài viết nháp</label>
+    <div class="p-row"><button class="tool" id="pSave">⬇️ Tải tệp</button><button class="tool" id="pCopy">📋 Chép mã</button></div>
+    <b>Nhập tiến độ</b>
+    <p class="stat">Bạn sẽ xem trước rồi mới chọn gộp hay thay thế.</p>
+    <label class="tool p-file">📂 Chọn tệp<input type="file" id="pFile" accept=".json,application/json"></label>
+    <label class="stat p-text" for="pText">Hoặc dán mã tiến độ:</label>
+    <textarea id="pText" class="w-input" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <button class="tool" id="pPaste">Đọc mã đã dán</button>
+    <p id="pMsg" class="p-msg" role="status"></p>
+    <div class="p-row" id="pConfirm" hidden><button class="btn ok" id="pApply">Gộp</button><button class="btn" id="pSwap">Thay thế</button><button class="btn" id="pCancel">Hủy</button></div>
+    <button class="tool" id="pUndo" hidden>↩️ Hoàn tác lần nhập này</button>
   </div>
 
   <div class="stat" id="stat"></div>
@@ -321,7 +338,7 @@ $('slow').onclick = e => { state.slow = !state.slow; e.currentTarget.setAttribut
 $('reset').onclick = () => { const l = cur(); l.cards.forEach(c => delete known[key(l, c)]); save(); rebuild(); };
 
 document.addEventListener('keydown', e => {
-  if (window.soundGameOpen || window.writeGameOpen) return;
+  if (window.soundGameOpen || window.writeGameOpen || e.target.closest('#progress,#pOpen,select,summary')) return;
   if (e.key === 'ArrowRight') go(1);
   else if (e.key === 'ArrowLeft') go(-1);
   else if (e.key === ' ') { e.preventDefault(); flip(); }
@@ -355,5 +372,6 @@ function openTab(name) {
 <script src="data/spelling.js"></script>
 <script src="data/writing.js"></script>
 <script src="writing-game.js"></script>
+<script src="progress.js"></script>
 </body>
 </html>
