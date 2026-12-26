@@ -179,6 +179,7 @@ button:disabled{opacity:.55;cursor:default}
 <script src="data/lesson-16.js"></script>
 <script src="data/lesson-17.js"></script>
 <script src="data/lesson-18.js"></script>
+<script src="data/lesson-101.js"></script>
 <script>
 const DATA = (window.LESSONS || []).slice().sort((a, b) => a.id - b.id);
 const missing = [...document.querySelectorAll('script[src^="data/lesson-"]')].map(s => s.getAttribute('src')).filter(src => !DATA.some(l => l.id === Number(src.match(/\d+/)[0])));
@@ -190,13 +191,15 @@ const save = () => { try { localStorage.setItem('flash-a1a2-known', JSON.stringi
 
 const state = { lesson: DATA.length ? DATA[0].id : 0, group: 'all', shuffle: false, viToEn: false, onlyLearn: false, i: 0, flip: false, order: [] };
 const key = (l, c) => l.id + '|' + c.w;
+// Chủ đề thêm (ngoài sách) có label riêng, không có số bài.
+const lessonName = l => l.label || 'Bài ' + l.id + ': ' + l.title;
 const cur = () => DATA.find(l => l.id === state.lesson);
 
 function buildChips() {
   const L = $('lessons'); L.innerHTML = '';
   DATA.forEach(l => {
     const b = document.createElement('button');
-    b.className = 'chip'; b.textContent = 'Bài ' + l.id + ': ' + l.title;
+    b.className = 'chip'; b.textContent = lessonName(l);
     b.setAttribute('aria-pressed', String(l.id === state.lesson));
     b.onclick = () => { state.lesson = l.id; state.group = 'all'; rebuild(); };
     L.appendChild(b);
@@ -205,7 +208,7 @@ function buildChips() {
   const groups = ['all', ...new Set(cur().cards.map(c => c.g))];
   groups.forEach(g => {
     const b = document.createElement('button');
-    b.className = 'chip'; b.textContent = g === 'all' ? 'Tất cả' : g;
+    b.className = 'chip'; b.textContent = g === 'all' ? 'All' : g;
     b.setAttribute('aria-pressed', String(g === state.group));
     b.onclick = () => { state.group = g; rebuild(); };
     G.appendChild(b);
@@ -235,7 +238,7 @@ function updateStat() {
   const l = cur();
   const all = l.cards;
   const k = all.filter(c => known[key(l, c)]).length;
-  $('stat').textContent = 'Đã thuộc ' + k + '/' + all.length + ' từ của bài ' + l.id + ' · đang hiển thị ' + state.order.length + ' thẻ';
+  $('stat').textContent = 'Đã thuộc ' + k + '/' + all.length + ' từ của ' + (l.label || 'bài ' + l.id) + ' · đang hiển thị ' + state.order.length + ' thẻ';
   $('barfill').style.width = (all.length ? (100 * k / all.length) : 0) + '%';
 }
 

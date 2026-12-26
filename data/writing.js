@@ -225,5 +225,25 @@ window.WRITING = [
   ["Ai là hướng dẫn viên thân thiện nhất?", ["Who is the {friendliest|most friendly} {tour guide|guide}?"], "friendly → the friendliest."],
   ["Đây là quà lưu niệm rẻ nhất trong cửa hàng.", ["{This is|It is} the cheapest souvenir in the {shop|store}."], "cheap → the cheapest."],
   ["Khu rừng này là nơi tuyệt vời nhất tôi từng ghé thăm.", ["This forest is the most {amazing|wonderful} place {that|} I have ever {visited|been to}.", "This forest is the {best|greatest} place {that|} I have ever {visited|been to}."], "the most … I have ever + V3."]
-], "task": {"title": "Nơi đẹp nhất bạn từng đến", "phrases": ["The most beautiful place I have visited is …", "It is the … in …", "The best thing is …", "You should visit it because …"], "check": ["Có the + -est hoặc the most", "Có the best hoặc the worst", "Có hoạt động bạn đã làm ở đó", "Có ít nhất 3 câu"], "sample": "The most beautiful place I have visited is an island in the south of Vietnam. It has the cleanest beach and the friendliest people. We went camping and took a lot of photos. The best thing was the local food. You should visit it in spring because summer is the busiest season."}}
+], "task": {"title": "Nơi đẹp nhất bạn từng đến", "phrases": ["The most beautiful place I have visited is …", "It is the … in …", "The best thing is …", "You should visit it because …"], "check": ["Có the + -est hoặc the most", "Có the best hoặc the worst", "Có hoạt động bạn đã làm ở đó", "Có ít nhất 3 câu"], "sample": "The most beautiful place I have visited is an island in the south of Vietnam. It has the cleanest beach and the friendliest people. We went camping and took a lot of photos. The best thing was the local food. You should visit it in spring because summer is the busiest season."}},
+{"lesson": 101, "grammar": "Câu bị động, must / have to và quá khứ đơn", "items": [
+  ["Những sản phẩm này được sản xuất ở Việt Nam.", ["These products are {made|produced|manufactured} in Vietnam."], "Bị động hiện tại đơn: am/is/are + V3."],
+  ["Chiếc máy này được kiểm tra mỗi ngày.", ["This machine is {checked|inspected|tested} @{every day|each day|daily}."], "Chủ ngữ số ít: is + V3."],
+  ["Hàng hóa được cất giữ trong nhà kho.", ["{The goods|Goods} are {stored|kept} in the warehouse."], "goods luôn là số nhiều: are + V3."],
+  ["Các linh kiện được lắp ráp ở đâu?", ["Where are the {components|parts} assembled?"], "Từ để hỏi + are + chủ ngữ + V3?"],
+  ["Bạn phải đội mũ bảo hộ.", ["You {must|have to|need to} wear a {safety helmet|helmet|hard hat}."], "must / have to + V nguyên mẫu."],
+  ["Bạn không được chạm vào nút này.", ["You {must not|cannot|are not allowed to} touch this button."], "must not (mustn't) = không được phép."],
+  ["Công nhân không cần phải làm việc vào Chủ nhật.", ["{Workers|The workers} {don't have to|don't need to|needn't} work {on Sundays|on Sunday}."], "don't have to = không cần phải (khác với mustn't)."],
+  ["Công nhân có phải đeo găng tay không?", ["Do {the|} workers {have to|need to} wear gloves?", "Must {the|} workers wear gloves?"], "Do + S + have to + V?"],
+  ["Bạn phải tắt máy trước khi vệ sinh nó.", ["You {must|have to|need to} {switch off|turn off} the machine before {cleaning it|you clean it}.", "You {must|have to|need to} {switch|turn} the machine off before {cleaning it|you clean it}."], "before + V-ing."],
+  ["Dây chuyền sản xuất bị hỏng sáng nay.", ["The production line broke down @this morning."], "break down → broke down (quá khứ đơn)."],
+  ["Kỹ thuật viên đã sửa máy hôm qua.", ["The technician {repaired|fixed|mended} the machine @yesterday."], "Quá khứ đơn: V-ed + thời gian."],
+  ["Họ đã không báo cáo sự cố.", ["They didn't report the {problem|incident}."], "didn't + V nguyên mẫu."],
+  ["Sản phẩm bị lỗi được bỏ vào thùng màu đỏ.", ["{Defective|Faulty|The defective|The faulty} products are put {in|into} the red {box|bin}."], "Bị động: are + V3 (put – put – put)."],
+  ["Dây chuyền lắp ráp được vệ sinh sau mỗi ca.", ["The assembly line is cleaned @after {every|each} shift."], "is + V3."],
+  ["Bạn không được hút thuốc gần hóa chất dễ cháy.", ["You {must not|cannot|are not allowed to} smoke {near|close to} flammable chemicals."], "must not + V nguyên mẫu."],
+  ["Chúng ta phải tìm ra nguyên nhân gốc rễ.", ["We {must|have to|need to} find {out|} the root cause."], "must / have to + V nguyên mẫu."],
+  ["Cảm biến đã được thay thế hôm qua.", ["The sensor was {replaced|changed} @yesterday."], "Bị động quá khứ: was / were + V3."],
+  ["Chuyến hàng bị chậm vì mất điện.", ["The shipment was {delayed|late} because of {a|the} {power cut|power outage|power failure}."], "because of + danh từ."]
+], "task": {"title": "Một ngày làm việc trong nhà máy", "phrases": ["The factory makes …", "The … are checked / packed / stored …", "Workers must wear …", "Last week, … broke down, so …"], "check": ["Có một câu bị động (is / are + V3)", "Có must hoặc have to về an toàn", "Có một câu quá khứ đơn về một sự cố", "Có ít nhất 3 câu"], "sample": "My uncle works in a factory that makes shoes. His shift starts at seven in the morning. The shoes are checked by a quality inspector and packed in boxes. All workers must wear gloves and follow the safety rules. Last week, a machine broke down, so they worked overtime on Saturday."}}
 ];

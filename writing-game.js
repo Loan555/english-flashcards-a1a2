@@ -394,7 +394,7 @@
   }
 
   /* ---------- Khởi động ---------- */
-  $('writeSet').innerHTML = '<option value="all">Trộn tất cả các bài</option>' + DATA.map(l => '<option value="' + l.id + '">Bài ' + l.id + ': ' + esc(l.title) + '</option>').join('');
+  $('writeSet').innerHTML = '<option value="all">Trộn tất cả các bài</option>' + DATA.map(l => '<option value="' + l.id + '">' + esc(lessonName(l)) + '</option>').join('');
   $('writeSet').onchange = e => { g.lesson = e.target.value; reset(); };
   document.addEventListener('tabchange', () => {
     if (!window.writeGameOpen) {

@@ -35,6 +35,7 @@ window.SPELLING = {
 "once / twice a week": [["once a week", "một lần một tuần"], ["twice a week", "hai lần một tuần"]],
 "too much / too many": [["too much", "quá nhiều (+ danh từ không đếm được)"], ["too many", "quá nhiều (+ danh từ đếm được)"]],
 "R&B": [],
+"5S": [],
 "EDM (electronic dance music)": [],
 "waiter / waitress": [["waiter", "bồi bàn nam"], ["waitress", "bồi bàn nữ"]],
 "get on / get off": [["get on", "lên (xe buýt, tàu)"], ["get off", "xuống (xe buýt, tàu)"]],
