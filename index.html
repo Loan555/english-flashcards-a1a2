@@ -180,6 +180,7 @@ button:disabled{opacity:.55;cursor:default}
 <script src="data/lesson-17.js"></script>
 <script src="data/lesson-18.js"></script>
 <script src="data/lesson-101.js"></script>
+<script src="data/lesson-102.js"></script>
 <script>
 const DATA = (window.LESSONS || []).slice().sort((a, b) => a.id - b.id);
 const missing = [...document.querySelectorAll('script[src^="data/lesson-"]')].map(s => s.getAttribute('src')).filter(src => !DATA.some(l => l.id === Number(src.match(/\d+/)[0])));
